@@ -1,4 +1,9 @@
-"""Emit an original inspired-by candle recipe as entry.txt."""
+"""Emit an original inspired-by candle recipe as entry.txt.
+
+One 216 g jar candle: 200 g wax plus a 16 g (8%) fragrance load split
+across the public mahogany, teakwood, oak and lavender notes, with
+weighable amounts, first-timer steps, a 10-day cure and a safety note.
+"""
 
 import os
 
@@ -16,6 +21,7 @@ Safety: trim wick to 5 mm before each burn, burn at most 4 hours on a heatproof 
 
 
 def emit() -> None:
+    assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "entry.txt")
